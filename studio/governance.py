@@ -13,6 +13,7 @@ class Versions:
     def save(self, run, actor):
         key, payload=run['run_id'],json.dumps(run,sort_keys=True)
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             old=self.db.execute('SELECT payload FROM versions WHERE id=?',(key,)).fetchone()
             if old:
                 if old[0]!=payload:
@@ -25,6 +26,7 @@ class Versions:
     def transition(self,key,actor,role,expected,target):
         allowed={('Draft','Submitted'):'planner',('Submitted','Approved'):'approver',('Submitted','Rejected'):'approver',('Approved','Locked'):'approver'}
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             row=self.db.execute('SELECT state,owner FROM versions WHERE id=?',(key,)).fetchone()
             if not row or row[0]!=expected:
                 raise ValueError('Stale or unknown version')

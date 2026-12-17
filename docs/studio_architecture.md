@@ -40,3 +40,9 @@ Suggested issue log columns: ID, requirement, expected behavior, observed behavi
 ## Scaling boundary and extension path
 
 Independent version runs can be scheduled as jobs, and inputs use explicit dimension keys rather than hardcoded product counts. This is extensible architecture, not proven enterprise scale. SQLite and a local HTML report are suitable for inspectable portfolio runs. Production requires a transactional database, asynchronous workers, authenticated API/UI, tenant isolation, incremental ingestion, telemetry, tested backups, forecast calendar extension and measured concurrency/latency targets. Establish workload-specific benchmarks before claiming production scalability.
+
+## Interactive web service
+
+`python -m studio.server` serves the browser and JSON API on loopback. POST `/api/simulate` validates role, request schema and drivers, calls the finite planning engine, stores the immutable run, and returns financial output/variance/evidence. GET `/api/versions` and `/api/versions/{id}` restore persisted plans. POST `/api/transition` enforces allowed states and reviewer separation. SQLite write transactions serialize snapshot creation and state transitions. Each web snapshot stores its original budget so later source changes cannot alter its comparison.
+
+UI controls disable during requests; errors preserve the previous selected run. Saved-version comparison, dimension filters, role-specific actions and audit display operate on API responses. Server-side validation remains authoritative. The six HTTP integration tests use real ephemeral loopback servers and cover persistence, failure atomicity, roles/states, local request checks and frozen budget comparisons. This is a synchronous local service, not a distributed job queue or authenticated SaaS deployment.

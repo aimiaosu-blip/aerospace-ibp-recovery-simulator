@@ -3,6 +3,11 @@
 **Independent Portfolio Project · fictional manufacturing data.** Driver-based product × plant × month × version planning connects constrained demand/supply, inventory, operating profit and working capital. Automated Python/SQLite ETL simulates ERP/CRM CSV integration. Evidence-linked variance/risk diagnostics support optional local AI prioritization, and role-based onboarding/UAT guides demonstrate implementation delivery readiness.
 
 ```sh
+# Interactive web platform (keep this process running):
+python -m studio.server --demo --source studio-input --output studio-web
+# Open http://127.0.0.1:8765 to edit, simulate, compare and approve.
+
+# Optional offline exports:
 python -m studio --demo --source studio-input --output studio-output
 python -m unittest discover -s tests -v
 # Demand/price/capacity sensitivity after the actual cutoff:
@@ -13,7 +18,7 @@ Open `studio-output/index.html` locally for plan/performance filters, budget ver
 
 Start with [user onboarding and role exercises](docs/studio_onboarding.md), [model, financial policy and delivery architecture](docs/studio_architecture.md), and [behavioral acceptance tests](tests/test_studio.py). `--demo` overwrites sample source files; omit it for prepared inputs.
 
-**Scope:** rolling reforecast within a 12-month fiscal horizon; generic material kits, fractional aggregate units and USD. The local HTML is a review workspace; CLI runs calculate scenarios. Default AI mode is deterministic; optional local LLM only prioritizes validated interpretations. Local workflow roles are not authentication. No live ERP connection, production scalability or realized stakeholder adoption is claimed.
+**Scope:** rolling reforecast within a 12-month fiscal horizon; generic material kits, fractional aggregate units and USD. The local HTTP application edits assumptions, runs simulations, compares saved versions and performs review/approval/locking. Offline HTML remains a read-only export. Default AI mode is deterministic; optional local LLM only prioritizes validated interpretations. Local workflow roles are not authentication. No live ERP connection, production scalability or realized stakeholder adoption is claimed.
 
 The original aerospace engine and evidence below are retained unchanged as a separate industry case. The manufacturing module is additive; it does not claim to reuse the weekly aircraft scheduling algorithm.
 

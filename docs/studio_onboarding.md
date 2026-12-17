@@ -1,8 +1,25 @@
 # Enterprise Planning Studio: user onboarding
 
-Independent portfolio implementation using fictional manufacturing data. The Python/SQL model runs locally without paid services or extra Python packages. The HTML is a filterable review workspace; calculations and scenario changes happen through the CLI. This is not a deployed multi-user SaaS application.
+Independent portfolio implementation using fictional manufacturing data. The Python/SQL model runs locally without paid services or extra Python packages. The HTTP web application supports parameter editing, server-side simulation, version comparison and approvals. Offline HTML exports remain read-only. This is not a deployed multi-user SaaS application.
 
-## First run (10 minutes)
+## Interactive webpage workflow
+
+```sh
+python -m studio.server --demo --source studio-input --output studio-web
+```
+
+Keep the terminal running and open **http://127.0.0.1:8765**. If port 8765 is occupied, set `--port 8766`. On later starts omit `--demo` to preserve edited source files. Versions persist in `studio-web/studio.sqlite`. Source data is validated at startup; restart after changing source extracts.
+
+1. Keep **Finance planner** selected. Enter a scenario name, actual cutoff, demand/price/capacity multipliers, then click **Run simulation**. A successful response displays a saved Draft, financial outputs and source-linked diagnostics.
+2. Change capacity to `0.8` and the name to `Capacity downside`, then run again. Select the first saved version as the **Comparison baseline**. Filters apply to the displayed plan and comparison.
+3. Click **Submit for review**. Switch **Demo role** to **Finance reviewer**, then **Approve version** and **Lock version**. The alternative **Reject version** retains a rejected snapshot.
+4. Refresh the browser or restart the service. Select a saved version and inspect the persisted audit trail. Re-running identical parameters/name returns the existing version and does not reset its approval status.
+5. To revise a locked/rejected plan, switch back to planner, edit the name or assumptions, then run a new version. Existing snapshot contents never change.
+6. Try cutoff `4` without April actuals. The error appears in the page; no version is saved. Restore `3` to continue.
+
+All calculations and workflow checks execute server-side. The request uses a per-service token and same-origin/Host checks; the server binds to loopback only. **Demo role switching is not login/authentication**. Do not expose this service publicly. The web diagnostics use evidence-linked rules; optional local LLM prioritization remains available through the CLI.
+
+## Offline exports (optional)
 
 Use Python 3.9+ with SQLite JSON functions. From the repository root:
 
