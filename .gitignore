@@ -9,3 +9,10 @@ scratch/
 # Personal application materials stay outside this public project.
 docs/career_materials.md
 private/
+
+
+# Local Enterprise Planning Studio runs
+studio-input/
+studio-output/
+studio-downside/
+studio-ai/
