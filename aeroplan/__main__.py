@@ -9,6 +9,7 @@ from .analysis import metrics, evaluate, root_causes, sensitivity
 from .validation import validate_inputs, validate_result
 from .storage import store_tables, write_json, manifest
 from .reporting import report
+from .dashboard import build_dashboard
 from .insights import write_insights, ollama_selector
 from .portfolio import run_portfolio, PortfolioConfig
 
@@ -58,6 +59,7 @@ def run(output=Path('artifacts'), seed=42, selector=None, portfolio_policy=None)
     insights = write_insights(out, tables, selector)
     run_portfolio(data, cfg, out/'portfolio', selector, portfolio_policy)
     manifest(out, asdict(cfg))
+    build_dashboard(out)
     return {'calculated_facts': 'Python/SQL', 'interpretation_mode': insights['mode'], 'output': str(out), 'recommended_scenario': ranking[0]['scenario'], 'validation': 'passed'}
 
 
