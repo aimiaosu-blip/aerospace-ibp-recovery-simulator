@@ -10,6 +10,7 @@
 - **Recruiter:** start with the business question below and the [generated executive brief](artifacts/executive_insights.md).
 - **Technical reviewer:** [model and KPI methodology](docs/methodology.md), [tests](tests/test_simulator.py), [SQL analytics](sql/analytics.sql).
 - **Dashboard builder:** [four-page Power BI specification](powerbi/dashboard_spec.md), [DAX measures](powerbi/measures.dax), [theme](powerbi/theme.json).
+- **Interactive control tower:** download [artifacts/control_tower.html](artifacts/control_tower.html) and open it in a browser (no installation or network). Play the 26-week timeline, jump to the disruption / receipt-gap weeks, switch recovery policies, inspect component balances, and compare all five strategies. The isometric supply-network animation is illustrative and synchronized with the validated weekly SQL/CSV facts; it is a standalone Power BI-style web report, not a native PBIX.
 - **Quick visual:** open [artifacts/index.html](artifacts/index.html) locally in a browser. GitHub displays HTML source; download/clone to view. This generated HTML report is separate from the Power BI specification. No `.pbix` is claimed or included.
 
 ![Synthetic scenario OTIF comparison](artifacts/scenario_otif.svg)
@@ -154,7 +155,9 @@ aerospace-ibp-recovery-simulator/
 │   ├── analysis.py                  # KPIs, root causes, scoring and sensitivity
 │   ├── validation.py                # Physical/accounting invariants
 │   ├── storage.py                   # CSV, SQLite and hash manifest
-│   └── reporting.py                 # Dynamic memo, SVG and local HTML
+│   ├── reporting.py                 # Dynamic memo, SVG and local HTML
+│   ├── dashboard.py                 # Build and validate interactive control tower
+│   └── dashboard_template.html      # Offline HTML, charts and isometric replay
 ├── sql/analytics.sql
 ├── tests/test_simulator.py
 ├── docs/
@@ -175,8 +178,24 @@ aerospace-ibp-recovery-simulator/
     ├── sensitivity.json
     ├── executive_insights.md
     ├── scenario_otif.svg
-    └── index.html
+    ├── index.html
+    └── control_tower.html          # Interactive replay, generated from CSVs
 ```
+
+## Interactive animated control tower
+
+Open `artifacts/control_tower.html` directly from disk. The main simulation command regenerates it along with the existing executive report. To rebuild it from an existing output folder without running the model again:
+
+```bash
+python -m aeroplan.dashboard --output artifacts
+```
+
+- **Weekly replay:** the 26 weekly snapshots take about 65 seconds at default speed. Select reference or S0–S4, pause, scrub the week slider, and jump to the capacity-loss or first receipt-deficit milestone. Weekly OTIF and rolling four-week OTIF preserve their due-order denominator.
+- **Physical network:** procedural isometric suppliers, trucks, material staging, final assembly and aircraft delivery animate alongside separate KPI cards. Truck icons illustrate flow, not the number of real trucks, actual telemetry, detailed routes or engineering geometry. Weekly release and arrival data are distinguished.
+- **Material and FAL:** receive, consume and close each component independently; compare primary releases against available and fixed capacity; inspect actual family output and backlog. Shared FAL hours are not replicated across product records.
+- **Recovery decision:** compare full-horizon OTIF, ending backlog, backlog exposure, incremental fictional USD and balanced score separately from the selected week. Sensitivity winners come from the generated evidence.
+
+The generator reconciles weekly output, OTIF, backlog, material conservation and arrival quantities to exported facts. The embedded dataset records the source CSV hashes in the manifest. The dashboard itself does not alter the simulated policy, execute planning actions, or substitute for the original Power BI Desktop build specification.
 
 ## What this demonstrates
 
